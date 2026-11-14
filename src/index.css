@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  /* Developer side (dark) */
+  --color-bg: #080b12;
+  --color-bg2: #101521;
+  --color-card: #141b28;
+  --color-fg: #f5f7fa;
+  --color-muted: #929baa;
+  --color-accent: #4d9fff;
+  --color-violet: #8b7cff;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-tape: #f3c969;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+  --animate-float: float 5s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Personal side (light) */
+:root[data-theme="light"] {
+  --color-bg: #f7f9fc;
+  --color-bg2: #ffffff;
+  --color-card: #ffffff;
+  --color-fg: #151b2b;
+  --color-muted: #667085;
+  --color-accent: #2463eb;
+  --color-violet: #7c6cf0;
+  --color-line: rgb(21 27 43 / 0.1);
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: dark; }
+html, body { transition: background-color 0.6s ease, color 0.6s ease; }
+body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 40%, transparent); }
+
+.glass { background: color-mix(in srgb, var(--color-card) 72%, transparent); backdrop-filter: blur(14px); }
+.eyebrow { @apply mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-accent; }
+.card { @apply rounded-2xl border border-line bg-card; }
+.chip { @apply rounded-full border border-line bg-fg/[0.03] px-3 py-1 text-xs font-medium text-muted; }
+.btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg shadow-[0_8px_30px_rgba(77,159,255,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(77,159,255,0.5)] active:translate-y-0; }
+.btn-ghost { @apply inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-semibold text-fg transition hover:-translate-y-0.5 hover:border-accent/50 hover:bg-fg/5; }
+
+/* Personal-side scrapbook pieces */
+.polaroid { @apply relative border border-line bg-white p-3 pb-12 shadow-[0_14px_40px_rgba(21,27,43,0.12)]; }
+.tape { position: absolute; top: -11px; left: 50%; width: 92px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: color-mix(in srgb, var(--color-tape) 72%, transparent); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.ruled { background-image: repeating-linear-gradient(transparent 0 31px, var(--color-line) 31px 32px); line-height: 32px; }
+.dotgrid { background-image: radial-gradient(var(--color-line) 1px, transparent 1px); background-size: 22px 22px; }
+.placeholder { @apply rounded-full border border-dashed border-muted/50 px-3 py-1.5 text-sm text-muted italic; }
+.pill { @apply rounded-full bg-accent/10 px-3 py-1.5 text-sm font-medium text-fg; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
