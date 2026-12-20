@@ -77,8 +77,8 @@ export function About() {
               <motion.li
                 key={step.title}
                 className="relative pb-10 last:pb-0"
-                initial={{ opacity: 0, x: 24 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.6, ease, delay: i * 0.12 }}
               >

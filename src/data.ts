@@ -12,7 +12,7 @@ export type SocialName = (typeof SOCIALS)[number]['name']
 export const ARCHON_URL = 'https://finance.archonnellincorporated.com/dashboard'
 
 /** Set to '/documents/Migy-CV.pdf' once the real PDF is in public/documents/. null keeps the button disabled. */
-export const CV_URL: string | null = null
+export const CV_URL: string | null = '/documents/Migy-CV.pdf'
 
 export type Mode = 'developer' | 'personal'
 
